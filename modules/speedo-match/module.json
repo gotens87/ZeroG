@@ -1,10 +1,10 @@
 {
   "id": "speedo-match",
   "name": "Speedo Match",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "gotens87",
   "description": "Match the comma speed readout to the Camry dash. Other models unchanged until added.",
-  "notes": "Camry dash reads about 4% above true speed. Stock sets vEgoCluster = vEgo * 1.015 for every Toyota; this hook makes it 1.04 on TOYOTA_CAMRY only. Known on Camry; other models are untested and currently unchanged. If your model over-reads, open an issue or ping trunkton on the StarPilot Discord.",
+  "notes": "Installs on any car but changes only TOYOTA_CAMRY. Camry dash reads about 4% above true speed; stock sets vEgoCluster = vEgo * 1.015 for every Toyota and this hook makes it 1.04 on TOYOTA_CAMRY only. Known on Camry; other models are untested and currently unchanged. If your model over-reads, open an issue or ping trunkton on the StarPilot Discord.",
   "experimental": false,
   "testedOn": ["7.1.5"],
   "issues": true,
