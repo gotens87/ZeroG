@@ -1,10 +1,10 @@
 {
   "id": "park-offroad",
   "name": "Park Offroad",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "gotens87",
   "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
-  "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
+  "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Installs on TOYOTA_CAMRY only; other Toyotas need their gear message confirmed (open an issue or ping trunkton on the StarPilot Discord). Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
   "experimental": true,
   "testedOn": ["7.1.5"],
   "vehicles": ["TOYOTA_CAMRY"],
