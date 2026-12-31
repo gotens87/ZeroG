@@ -1,6 +1,6 @@
 {
-  "id": "tailscale-card",
-  "name": "Tailscale Card",
+  "id": "tailscale",
+  "name": "Tailscale",
   "version": "0.1.0",
   "author": "gotens87",
   "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",

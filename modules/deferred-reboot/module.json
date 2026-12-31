@@ -7,8 +7,8 @@
   "issues": true,
   "categories": ["Utilities"],
   "discord": "trunkton",
-  "id": "reboot-on-disengage",
-  "name": "Delay Reboot Until Disengaged",
+  "id": "deferred-reboot",
+  "name": "Reboot After Drive",
   "port": {
     "dashcam": false,
     "firmware": {},

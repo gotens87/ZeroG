@@ -1,6 +1,6 @@
 {
-  "id": "launch-accel",
-  "name": "Restore Launch Accel",
+  "id": "full-launch",
+  "name": "Full Launch",
   "version": "0.1.0",
   "author": "gotens87",
   "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",

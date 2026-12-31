@@ -3,8 +3,8 @@
   "name": "gotens87",
   "modules": [
     {
-      "id": "launch-accel",
-      "name": "Restore Launch Accel",
+      "id": "full-launch",
+      "name": "Full Launch",
       "version": "0.1.0",
       "author": "gotens87",
       "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",
@@ -36,8 +36,8 @@
       ]
     },
     {
-      "id": "speed-match",
-      "name": "Speed Match",
+      "id": "speedo-match",
+      "name": "Speedo Match",
       "version": "0.1.0",
       "author": "gotens87",
       "description": "Match the comma speed readout to the Camry dash. Other Toyotas keep stock.",
@@ -70,34 +70,34 @@
     }
   ],
   "categories": {
-    "launch-accel": [
+    "deferred-reboot": [
+      "Utilities"
+    ],
+    "full-launch": [
       "Vehicle Specific"
     ],
     "park-offroad": [
       "Utilities"
     ],
-    "reboot-on-disengage": [
-      "Utilities"
-    ],
-    "speed-match": [
+    "speedo-match": [
       "Vehicle Specific"
     ],
-    "tailscale-card": [
+    "tailscale": [
       "Connectivity"
     ]
   },
   "discord": {
-    "launch-accel": "trunkton",
+    "deferred-reboot": "trunkton",
+    "full-launch": "trunkton",
     "park-offroad": "trunkton",
-    "reboot-on-disengage": "trunkton",
-    "speed-match": "trunkton"
+    "speedo-match": "trunkton"
   },
   "issues": {
-    "launch-accel": true,
+    "deferred-reboot": true,
+    "full-launch": true,
     "park-offroad": true,
-    "reboot-on-disengage": true,
-    "speed-match": true,
-    "tailscale-card": true
+    "speedo-match": true,
+    "tailscale": true
   },
   "editions": [
     {
@@ -105,7 +105,7 @@
       "modules": [
         {
           "id": "park-offroad",
-          "name": "Park auto-offroad",
+          "name": "Park Offroad",
           "version": "0.1.0",
           "author": "gotens87",
           "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
@@ -172,8 +172,8 @@
           "description": "A restart requested while engaged waits, then reboots as soon as you disengage.",
           "notes": "manager.py stops its loop the moment DoReboot is set, even mid-drive. This keeps the manager running while engaged and takes the existing shutdown path on the first pass after disengage. DoReboot is cleared on manager start, so the request cannot loop. Dead-fan reboot is unchanged. The change is car-agnostic; the platform list is ZeroG's install gate, so other cars can be added on request.",
           "experimental": false,
-          "id": "reboot-on-disengage",
-          "name": "Delay Reboot Until Disengaged",
+          "id": "deferred-reboot",
+          "name": "Reboot After Drive",
           "port": {
             "dashcam": false,
             "firmware": {},
@@ -195,8 +195,8 @@
           ]
         },
         {
-          "id": "tailscale-card",
-          "name": "Tailscale Card",
+          "id": "tailscale",
+          "name": "Tailscale",
           "version": "0.1.0",
           "author": "gotens87",
           "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",

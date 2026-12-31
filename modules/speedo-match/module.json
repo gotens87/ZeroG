@@ -1,6 +1,6 @@
 {
-  "id": "speed-match",
-  "name": "Speed Match",
+  "id": "speedo-match",
+  "name": "Speedo Match",
   "version": "0.1.0",
   "author": "gotens87",
   "description": "Match the comma speed readout to the Camry dash. Other Toyotas keep stock.",

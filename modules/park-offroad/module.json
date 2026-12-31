@@ -1,6 +1,6 @@
 {
   "id": "park-offroad",
-  "name": "Park auto-offroad",
+  "name": "Park Offroad",
   "version": "0.1.0",
   "author": "gotens87",
   "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
