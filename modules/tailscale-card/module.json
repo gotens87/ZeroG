@@ -1,0 +1,50 @@
+{
+  "id": "tailscale-card",
+  "name": "Tailscale Card",
+  "version": "0.1.0",
+  "author": "gotens87",
+  "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",
+  "notes": "Adds a Tailscale card to Galaxy with one Get online button. It restarts or re-enables tailscaled and keeps /data/tailscale/state. A login link appears only when the node is logged out. Parked only.",
+  "experimental": false,
+  "issues": true,
+  "categories": ["Connectivity"],
+  "extension": {
+    "version": 1,
+    "access": ["actions", "display", "python"],
+    "service": {
+      "events": ["startup", "tick", "action"],
+      "mode": "parked",
+      "period": 10,
+      "when": "active"
+    },
+    "views": [
+      {
+        "id": "summary",
+        "surface": "galaxy",
+        "title": "Tailscale",
+        "key": "value",
+        "text": "detail",
+        "open": "detail",
+        "when": "active"
+      },
+      {
+        "id": "detail",
+        "surface": "galaxy",
+        "title": "Tailscale",
+        "page": "detail",
+        "key": "value",
+        "text": "detail",
+        "action": "connect",
+        "when": "active"
+      }
+    ]
+  },
+  "settings": [
+    {
+      "id": "active",
+      "type": "toggle",
+      "label": "Show in Galaxy",
+      "default": true
+    }
+  ]
+}
