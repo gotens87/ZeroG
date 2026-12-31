@@ -1,70 +1,68 @@
 {
-  "format": 8,
+  "format": 12,
   "name": "gotens87",
   "modules": [
     {
-      "id": "full-launch",
-      "name": "Full Launch",
-      "version": "0.1.0",
+      "id": "park-offroad",
+      "name": "Park Offroad",
+      "version": "0.1.1",
       "author": "gotens87",
-      "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",
-      "notes": "Radar-filter Camry skips LONG_FILTER, so RAISED_ACCEL_LIMIT never sets and ACCEL_MAX stays 1.5. This hook sets the flag on TOYOTA_CAMRY when the radar filter is present, plus the hybrid actuator delay. Other cars unchanged.",
+      "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
+      "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
       "experimental": true,
+      "testedOn": [
+        "7.1.5"
+      ],
+      "vehicles": [
+        "TOYOTA_CAMRY"
+      ],
       "settings": [
         {
           "id": "active",
           "type": "toggle",
-          "label": "Restore launch accel",
+          "label": "Park auto-offroad",
           "default": true
         }
       ],
       "port": {
-        "hooks": 1,
-        "targets": {
-          "opendbc.car.toyota.interface:CarInterface._get_params": "handler"
-        },
         "platforms": [],
         "dashcam": false,
-        "firmware": {}
+        "firmware": {},
+        "extension": {
+          "version": 1,
+          "access": [
+            "can",
+            "python",
+            "storage",
+            "vehicle"
+          ],
+          "service": {
+            "events": [
+              "startup",
+              "tick",
+              "onroad",
+              "offroad",
+              "can",
+              "controls",
+              "vehicle"
+            ],
+            "mode": "always",
+            "period": 1,
+            "when": "active",
+            "can": [
+              [
+                0,
+                295
+              ]
+            ]
+          }
+        }
       },
       "files": [
         {
-          "path": "hooks.py",
-          "size": 671,
-          "sha256": "693dd6443b618379a8c7f48d2701800a09e74a8f82887e5833a99336942e08b2"
-        }
-      ]
-    },
-    {
-      "id": "speedo-match",
-      "name": "Speedo Match",
-      "version": "0.1.0",
-      "author": "gotens87",
-      "description": "Match the comma speed readout to the Camry dash. Other Toyotas keep stock.",
-      "notes": "Camry dash reads about 4% above true speed. Stock sets vEgoCluster = vEgo * 1.015 for every Toyota; this hook makes it 1.04 on TOYOTA_CAMRY only.",
-      "experimental": true,
-      "settings": [
-        {
-          "id": "active",
-          "type": "toggle",
-          "label": "Match dash speed",
-          "default": true
-        }
-      ],
-      "port": {
-        "hooks": 1,
-        "targets": {
-          "opendbc.car.toyota.carstate:CarState.update": "handler"
-        },
-        "platforms": [],
-        "dashcam": false,
-        "firmware": {}
-      },
-      "files": [
-        {
-          "path": "hooks.py",
-          "size": 305,
-          "sha256": "68ea598b56da3df2093ec39c90d44527cb9292b47a559d32689057e61f4c9d75"
+          "path": "extension/service.py",
+          "size": 3884,
+          "sha256": "4579e8eef07c358b793c7fb0e56301cdb3147cfd313649361b1364442b29dd0d"
         }
       ]
     }
@@ -101,69 +99,6 @@
   },
   "editions": [
     {
-      "format": 12,
-      "modules": [
-        {
-          "id": "park-offroad",
-          "name": "Park Offroad",
-          "version": "0.1.0",
-          "author": "gotens87",
-          "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
-          "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
-          "experimental": true,
-          "settings": [
-            {
-              "id": "active",
-              "type": "toggle",
-              "label": "Park auto-offroad",
-              "default": true
-            }
-          ],
-          "port": {
-            "platforms": [],
-            "dashcam": false,
-            "firmware": {},
-            "extension": {
-              "version": 1,
-              "access": [
-                "can",
-                "python",
-                "storage",
-                "vehicle"
-              ],
-              "service": {
-                "events": [
-                  "startup",
-                  "tick",
-                  "onroad",
-                  "offroad",
-                  "can",
-                  "controls",
-                  "vehicle"
-                ],
-                "mode": "always",
-                "period": 1,
-                "when": "active",
-                "can": [
-                  [
-                    0,
-                    295
-                  ]
-                ]
-              }
-            }
-          },
-          "files": [
-            {
-              "path": "extension/service.py",
-              "size": 3884,
-              "sha256": "4579e8eef07c358b793c7fb0e56301cdb3147cfd313649361b1364442b29dd0d"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "format": 16,
       "modules": [
         {
@@ -172,6 +107,9 @@
           "description": "A restart requested while engaged waits, then reboots as soon as you disengage.",
           "notes": "manager.py stops its loop the moment DoReboot is set, even mid-drive. This keeps the manager running while engaged and takes the existing shutdown path on the first pass after disengage. DoReboot is cleared on manager start, so the request cannot loop. Dead-fan reboot is unchanged. The change is car-agnostic; the platform list is ZeroG's install gate, so other cars can be added on request.",
           "experimental": false,
+          "testedOn": [
+            "7.1.5"
+          ],
           "id": "deferred-reboot",
           "name": "Reboot After Drive",
           "port": {
@@ -185,7 +123,7 @@
           "requires": {
             "openpilot/system/manager/manager.py": "a342889f013a42bd976357ba187c3ca197e08e40"
           },
-          "version": "0.1.0",
+          "version": "0.1.1",
           "files": [
             {
               "path": "openpilot/system/manager/manager.py",
@@ -195,13 +133,94 @@
           ]
         },
         {
+          "id": "full-launch",
+          "name": "Full Launch",
+          "version": "0.1.1",
+          "author": "gotens87",
+          "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",
+          "notes": "Radar-filter Camry skips LONG_FILTER, so RAISED_ACCEL_LIMIT never sets and ACCEL_MAX stays 1.5. This hook sets the flag on TOYOTA_CAMRY when the radar filter is present, plus the hybrid actuator delay. Other cars unchanged.",
+          "experimental": false,
+          "testedOn": [
+            "7.1.5"
+          ],
+          "vehicles": [
+            "TOYOTA_CAMRY"
+          ],
+          "settings": [
+            {
+              "id": "active",
+              "type": "toggle",
+              "label": "Restore launch accel",
+              "default": true
+            }
+          ],
+          "port": {
+            "hooks": 1,
+            "targets": {
+              "opendbc.car.toyota.interface:CarInterface._get_params": "handler"
+            },
+            "platforms": [],
+            "dashcam": false,
+            "firmware": {}
+          },
+          "files": [
+            {
+              "path": "hooks.py",
+              "size": 671,
+              "sha256": "693dd6443b618379a8c7f48d2701800a09e74a8f82887e5833a99336942e08b2"
+            }
+          ]
+        },
+        {
+          "id": "speedo-match",
+          "name": "Speedo Match",
+          "version": "0.1.1",
+          "author": "gotens87",
+          "description": "Match the comma speed readout to the Camry dash. Other Toyotas keep stock.",
+          "notes": "Camry dash reads about 4% above true speed. Stock sets vEgoCluster = vEgo * 1.015 for every Toyota; this hook makes it 1.04 on TOYOTA_CAMRY only.",
+          "experimental": false,
+          "testedOn": [
+            "7.1.5"
+          ],
+          "vehicles": [
+            "TOYOTA_CAMRY"
+          ],
+          "settings": [
+            {
+              "id": "active",
+              "type": "toggle",
+              "label": "Match dash speed",
+              "default": true
+            }
+          ],
+          "port": {
+            "hooks": 1,
+            "targets": {
+              "opendbc.car.toyota.carstate:CarState.update": "handler"
+            },
+            "platforms": [],
+            "dashcam": false,
+            "firmware": {}
+          },
+          "files": [
+            {
+              "path": "hooks.py",
+              "size": 305,
+              "sha256": "68ea598b56da3df2093ec39c90d44527cb9292b47a559d32689057e61f4c9d75"
+            }
+          ]
+        },
+        {
           "id": "tailscale",
           "name": "Tailscale",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "author": "gotens87",
           "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",
           "notes": "Adds a Tailscale card to Galaxy with one Get online button. It restarts or re-enables tailscaled and keeps /data/tailscale/state. A login link appears only when the node is logged out. Parked only.",
           "experimental": false,
+          "testedOn": [
+            "7.1.5"
+          ],
           "settings": [
             {
               "id": "active",
