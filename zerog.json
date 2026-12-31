@@ -1,87 +1,168 @@
 {
-  "format": 12,
+  "format": 8,
   "name": "gotens87",
   "modules": [
     {
-      "id": "park-offroad",
-      "name": "Park auto-offroad",
+      "id": "launch-accel",
+      "name": "Restore Launch Accel",
       "version": "0.1.0",
       "author": "gotens87",
-      "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
-      "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
+      "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",
+      "notes": "Radar-filter Camry skips LONG_FILTER, so RAISED_ACCEL_LIMIT never sets and ACCEL_MAX stays 1.5. This hook sets the flag on TOYOTA_CAMRY when the radar filter is present, plus the hybrid actuator delay. Other cars unchanged.",
       "experimental": true,
       "settings": [
         {
           "id": "active",
           "type": "toggle",
-          "label": "Park auto-offroad",
+          "label": "Restore launch accel",
           "default": true
         }
       ],
       "port": {
+        "hooks": 1,
+        "targets": {
+          "opendbc.car.toyota.interface:CarInterface._get_params": "handler"
+        },
         "platforms": [],
         "dashcam": false,
-        "firmware": {},
-        "extension": {
-          "version": 1,
-          "access": [
-            "can",
-            "python",
-            "storage",
-            "vehicle"
-          ],
-          "service": {
-            "events": [
-              "startup",
-              "tick",
-              "onroad",
-              "offroad",
-              "can",
-              "controls",
-              "vehicle"
-            ],
-            "mode": "always",
-            "period": 1,
-            "when": "active",
-            "can": [
-              [
-                0,
-                295
-              ]
-            ]
-          }
-        }
+        "firmware": {}
       },
       "files": [
         {
-          "path": "extension/service.py",
-          "size": 3884,
-          "sha256": "4579e8eef07c358b793c7fb0e56301cdb3147cfd313649361b1364442b29dd0d"
+          "path": "hooks.py",
+          "size": 671,
+          "sha256": "693dd6443b618379a8c7f48d2701800a09e74a8f82887e5833a99336942e08b2"
+        }
+      ]
+    },
+    {
+      "id": "speed-match",
+      "name": "Speed Match",
+      "version": "0.1.0",
+      "author": "gotens87",
+      "description": "Match the comma speed readout to the Camry dash. Other Toyotas keep stock.",
+      "notes": "Camry dash reads about 4% above true speed. Stock sets vEgoCluster = vEgo * 1.015 for every Toyota; this hook makes it 1.04 on TOYOTA_CAMRY only.",
+      "experimental": true,
+      "settings": [
+        {
+          "id": "active",
+          "type": "toggle",
+          "label": "Match dash speed",
+          "default": true
+        }
+      ],
+      "port": {
+        "hooks": 1,
+        "targets": {
+          "opendbc.car.toyota.carstate:CarState.update": "handler"
+        },
+        "platforms": [],
+        "dashcam": false,
+        "firmware": {}
+      },
+      "files": [
+        {
+          "path": "hooks.py",
+          "size": 305,
+          "sha256": "68ea598b56da3df2093ec39c90d44527cb9292b47a559d32689057e61f4c9d75"
         }
       ]
     }
   ],
   "categories": {
+    "launch-accel": [
+      "Vehicle Specific"
+    ],
     "park-offroad": [
       "Utilities"
     ],
     "reboot-on-disengage": [
       "Utilities"
     ],
+    "speed-match": [
+      "Vehicle Specific"
+    ],
     "tailscale-card": [
       "Connectivity"
     ]
   },
   "discord": {
+    "launch-accel": "trunkton",
     "park-offroad": "trunkton",
-    "reboot-on-disengage": "trunkton"
+    "reboot-on-disengage": "trunkton",
+    "speed-match": "trunkton"
   },
   "issues": {
+    "launch-accel": true,
     "park-offroad": true,
     "reboot-on-disengage": true,
+    "speed-match": true,
     "tailscale-card": true
   },
   "editions": [
+    {
+      "format": 12,
+      "modules": [
+        {
+          "id": "park-offroad",
+          "name": "Park auto-offroad",
+          "version": "0.1.0",
+          "author": "gotens87",
+          "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
+          "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
+          "experimental": true,
+          "settings": [
+            {
+              "id": "active",
+              "type": "toggle",
+              "label": "Park auto-offroad",
+              "default": true
+            }
+          ],
+          "port": {
+            "platforms": [],
+            "dashcam": false,
+            "firmware": {},
+            "extension": {
+              "version": 1,
+              "access": [
+                "can",
+                "python",
+                "storage",
+                "vehicle"
+              ],
+              "service": {
+                "events": [
+                  "startup",
+                  "tick",
+                  "onroad",
+                  "offroad",
+                  "can",
+                  "controls",
+                  "vehicle"
+                ],
+                "mode": "always",
+                "period": 1,
+                "when": "active",
+                "can": [
+                  [
+                    0,
+                    295
+                  ]
+                ]
+              }
+            }
+          },
+          "files": [
+            {
+              "path": "extension/service.py",
+              "size": 3884,
+              "sha256": "4579e8eef07c358b793c7fb0e56301cdb3147cfd313649361b1364442b29dd0d"
+            }
+          ]
+        }
+      ]
+    },
     {
       "format": 16,
       "modules": [
