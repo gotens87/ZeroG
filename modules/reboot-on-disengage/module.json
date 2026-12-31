@@ -1,0 +1,24 @@
+{
+  "author": "gotens87",
+  "base": "3268c2029605660af7eb61f2faa2a604c75c03b7",
+  "description": "A restart requested while engaged waits, then reboots as soon as you disengage.",
+  "notes": "manager.py stops its loop the moment DoReboot is set, even mid-drive. This keeps the manager running while engaged and takes the existing shutdown path on the first pass after disengage. DoReboot is cleared on manager start, so the request cannot loop. Dead-fan reboot is unchanged. The change is car-agnostic; the platform list is ZeroG's install gate, so other cars can be added on request.",
+  "experimental": false,
+  "issues": true,
+  "categories": ["Utilities"],
+  "discord": "trunkton",
+  "id": "reboot-on-disengage",
+  "name": "Delay Reboot Until Disengaged",
+  "port": {
+    "dashcam": false,
+    "firmware": {},
+    "platforms": [
+      "TOYOTA_CAMRY"
+    ],
+    "system": true
+  },
+  "requires": {
+    "openpilot/system/manager/manager.py": "a342889f013a42bd976357ba187c3ca197e08e40"
+  },
+  "version": "0.1.0"
+}

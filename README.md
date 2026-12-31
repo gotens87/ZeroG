@@ -10,6 +10,7 @@ or `gotens87` alone, which opens the same repo.
 | --- | --- |
 | [Tailscale Card](modules/tailscale-card) | Tailscale status in Galaxy with one Get online button. Parked only. |
 | [Park auto-offroad](modules/park-offroad) | Go offroad once genuinely parked, back to auto when gear leaves P. For commas that stay powered in park. |
+| [Delay Reboot Until Disengaged](modules/reboot-on-disengage) | A restart requested while engaged waits, then reboots after you disengage. |
 
 Make your own: [HOWTO.md](HOWTO.md) and [instructions for your AI agent](ZEROG_AGENT.md).
 
