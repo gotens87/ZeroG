@@ -1,20 +1,20 @@
 {
-  "format": 16,
+  "format": 12,
   "name": "gotens87",
   "modules": [
     {
-      "id": "tailscale-card",
-      "name": "Tailscale Card",
+      "id": "park-offroad",
+      "name": "Park auto-offroad",
       "version": "0.1.0",
       "author": "gotens87",
-      "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",
-      "notes": "Adds a Tailscale card to Galaxy with one Get online button. It restarts or re-enables tailscaled and keeps /data/tailscale/state. A login link appears only when the node is logged out. Parked only.",
-      "experimental": false,
+      "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
+      "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power. Assumes Toyota GEAR_PACKET 0x127 on bus 0, gear P = 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
+      "experimental": true,
       "settings": [
         {
           "id": "active",
           "type": "toggle",
-          "label": "Show in Galaxy",
+          "label": "Park auto-offroad",
           "default": true
         }
       ],
@@ -25,58 +25,130 @@
         "extension": {
           "version": 1,
           "access": [
-            "actions",
-            "display",
-            "python"
+            "can",
+            "python",
+            "storage",
+            "vehicle"
           ],
           "service": {
             "events": [
               "startup",
               "tick",
-              "action"
+              "onroad",
+              "offroad",
+              "can",
+              "controls",
+              "vehicle"
             ],
-            "mode": "parked",
-            "period": 10,
-            "when": "active"
-          },
-          "views": [
-            {
-              "id": "summary",
-              "surface": "galaxy",
-              "title": "Tailscale",
-              "key": "value",
-              "text": "detail",
-              "open": "detail",
-              "when": "active"
-            },
-            {
-              "id": "detail",
-              "surface": "galaxy",
-              "title": "Tailscale",
-              "page": "detail",
-              "key": "value",
-              "text": "detail",
-              "action": "connect",
-              "when": "active"
-            }
-          ]
+            "mode": "always",
+            "period": 1,
+            "when": "active",
+            "can": [
+              [
+                0,
+                295
+              ]
+            ]
+          }
         }
       },
       "files": [
         {
           "path": "extension/service.py",
-          "size": 9915,
-          "sha256": "f56680399568a40ebd1ccbde569bc682da8720d110a5b843bfcd324a75879048"
+          "size": 3884,
+          "sha256": "4579e8eef07c358b793c7fb0e56301cdb3147cfd313649361b1364442b29dd0d"
         }
       ]
     }
   ],
   "categories": {
+    "park-offroad": [
+      "Utilities"
+    ],
     "tailscale-card": [
       "Connectivity"
     ]
   },
+  "discord": {
+    "park-offroad": "trunkton"
+  },
   "issues": {
+    "park-offroad": true,
     "tailscale-card": true
-  }
+  },
+  "editions": [
+    {
+      "format": 16,
+      "modules": [
+        {
+          "id": "tailscale-card",
+          "name": "Tailscale Card",
+          "version": "0.1.0",
+          "author": "gotens87",
+          "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",
+          "notes": "Adds a Tailscale card to Galaxy with one Get online button. It restarts or re-enables tailscaled and keeps /data/tailscale/state. A login link appears only when the node is logged out. Parked only.",
+          "experimental": false,
+          "settings": [
+            {
+              "id": "active",
+              "type": "toggle",
+              "label": "Show in Galaxy",
+              "default": true
+            }
+          ],
+          "port": {
+            "platforms": [],
+            "dashcam": false,
+            "firmware": {},
+            "extension": {
+              "version": 1,
+              "access": [
+                "actions",
+                "display",
+                "python"
+              ],
+              "service": {
+                "events": [
+                  "startup",
+                  "tick",
+                  "action"
+                ],
+                "mode": "parked",
+                "period": 10,
+                "when": "active"
+              },
+              "views": [
+                {
+                  "id": "summary",
+                  "surface": "galaxy",
+                  "title": "Tailscale",
+                  "key": "value",
+                  "text": "detail",
+                  "open": "detail",
+                  "when": "active"
+                },
+                {
+                  "id": "detail",
+                  "surface": "galaxy",
+                  "title": "Tailscale",
+                  "page": "detail",
+                  "key": "value",
+                  "text": "detail",
+                  "action": "connect",
+                  "when": "active"
+                }
+              ]
+            }
+          },
+          "files": [
+            {
+              "path": "extension/service.py",
+              "size": 9915,
+              "sha256": "f56680399568a40ebd1ccbde569bc682da8720d110a5b843bfcd324a75879048"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
