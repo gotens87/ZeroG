@@ -5,7 +5,7 @@
     {
       "id": "park-offroad",
       "name": "Park Offroad",
-      "version": "0.1.3",
+      "version": "2027.101.1",
       "author": "gotens87",
       "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
       "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power; Mach-E added on request and untested. Reads Toyota GEAR_PACKET 0x127 (P = 0) or Ford Gear_Shift_by_Wire_FD1 0x5A (P = 0) on bus 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",
@@ -129,7 +129,7 @@
           "requires": {
             "openpilot/system/manager/manager.py": "a342889f013a42bd976357ba187c3ca197e08e40"
           },
-          "version": "0.1.2",
+          "version": "2027.101.1",
           "files": [
             {
               "path": "openpilot/system/manager/manager.py",
@@ -141,7 +141,7 @@
         {
           "id": "full-launch",
           "name": "Full Launch",
-          "version": "0.1.1",
+          "version": "2027.101.1",
           "author": "gotens87",
           "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",
           "notes": "Radar-filter Camry skips LONG_FILTER, so RAISED_ACCEL_LIMIT never sets and ACCEL_MAX stays 1.5. This hook sets the flag on TOYOTA_CAMRY when the radar filter is present, plus the hybrid actuator delay. Other cars unchanged.",
@@ -180,7 +180,7 @@
         {
           "id": "speedo-match",
           "name": "Speedo Match",
-          "version": "0.1.4",
+          "version": "2027.101.1",
           "author": "gotens87",
           "description": "Match the comma displayed speed to the 2018 Camry dash. Other models unchanged until added.",
           "notes": "Installs on any car but changes only TOYOTA_CAMRY. Stock openpilot sets vEgoCluster = vEgo * 1.015 for every Toyota, the fleet minimum, so the Camry reads under the dash. This hook sets 1.04 on TOYOTA_CAMRY only. Other models unchanged; if your model reads under the dash, open an issue or ping trunkton on the StarPilot Discord.",
@@ -216,7 +216,7 @@
         {
           "id": "tailscale",
           "name": "Tailscale",
-          "version": "0.1.1",
+          "version": "2027.101.1",
           "author": "gotens87",
           "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",
           "notes": "Adds a Tailscale card to Galaxy with one Get online button. It restarts or re-enables tailscaled and keeps /data/tailscale/state. A login link appears only when the node is logged out. Parked only.",

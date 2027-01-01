@@ -18,6 +18,10 @@ Reboot After Drive is a system package, so every ZeroG apply while it is install
 
 Make your own: [HOWTO.md](HOWTO.md) and [instructions for your AI agent](ZEROG_AGENT.md).
 
+## Versioning
+
+`YYYY.MMDD.N`: release date, then same-day release count. First release of a day is `2027.101.1`, a same-day fix is `2027.101.2`. All numeric, no suffixes: Galaxy treats hyphenated versions as prereleases. Bump only the module you changed, with that change's date; do not restamp unchanged modules.
+
 ## License
 
 Original work here (`modules/`, this README, `zerog.json`) is under the

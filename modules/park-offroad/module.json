@@ -1,7 +1,7 @@
 {
   "id": "park-offroad",
   "name": "Park Offroad",
-  "version": "0.1.3",
+  "version": "2027.101.1",
   "author": "gotens87",
   "description": "Force offroad once genuinely parked; return to auto when gear leaves P. For commas that stay powered in park.",
   "notes": "Tested on a 2018 Camry Hybrid TSS-P with constant power; Mach-E added on request and untested. Reads Toyota GEAR_PACKET 0x127 (P = 0) or Ford Gear_Shift_by_Wire_FD1 0x5A (P = 0) on bus 0. Entry: gear P, speed under 0.5 m/s, disengaged, 3 s dwell. Release only undoes a force this module applied in the current drive-state session. No watchdog: reboot or the Galaxy button if release never fires.",

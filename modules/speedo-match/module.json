@@ -1,7 +1,7 @@
 {
   "id": "speedo-match",
   "name": "Speedo Match",
-  "version": "0.1.4",
+  "version": "2027.101.1",
   "author": "gotens87",
   "description": "Match the comma displayed speed to the 2018 Camry dash. Other models unchanged until added.",
   "notes": "Installs on any car but changes only TOYOTA_CAMRY. Stock openpilot sets vEgoCluster = vEgo * 1.015 for every Toyota, the fleet minimum, so the Camry reads under the dash. This hook sets 1.04 on TOYOTA_CAMRY only. Other models unchanged; if your model reads under the dash, open an issue or ping trunkton on the StarPilot Discord.",

@@ -22,5 +22,5 @@
   "requires": {
     "openpilot/system/manager/manager.py": "a342889f013a42bd976357ba187c3ca197e08e40"
   },
-  "version": "0.1.2"
+  "version": "2027.101.1"
 }

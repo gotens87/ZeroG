@@ -1,7 +1,7 @@
 {
   "id": "tailscale",
   "name": "Tailscale",
-  "version": "0.1.1",
+  "version": "2027.101.1",
   "author": "gotens87",
   "description": "Show Tailscale status in Galaxy and bring the node back online while parked.",
   "notes": "Adds a Tailscale card to Galaxy with one Get online button. It restarts or re-enables tailscaled and keeps /data/tailscale/state. A login link appears only when the node is logged out. Parked only.",

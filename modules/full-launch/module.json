@@ -1,7 +1,7 @@
 {
   "id": "full-launch",
   "name": "Full Launch",
-  "version": "0.1.1",
+  "version": "2027.101.1",
   "author": "gotens87",
   "description": "Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry.",
   "notes": "Radar-filter Camry skips LONG_FILTER, so RAISED_ACCEL_LIMIT never sets and ACCEL_MAX stays 1.5. This hook sets the flag on TOYOTA_CAMRY when the radar filter is present, plus the hybrid actuator delay. Other cars unchanged.",
