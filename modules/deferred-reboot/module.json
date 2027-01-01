@@ -2,7 +2,7 @@
   "author": "gotens87",
   "base": "3268c2029605660af7eb61f2faa2a604c75c03b7",
   "description": "A restart requested while engaged waits, then reboots as soon as you disengage.",
-  "notes": "manager.py stops its loop the moment DoReboot is set, even mid-drive. This keeps the manager running while engaged and takes the existing shutdown path on the first pass after disengage. DoReboot is cleared on manager start, so the request cannot loop. Dead-fan reboot is unchanged. The change is car-agnostic; the platform list is ZeroG's install gate. Tested on the Camry; Mach-E added on request and untested.",
+  "notes": "manager.py stops its loop the moment DoReboot is set, even mid-drive. This keeps the manager running while engaged and takes the existing shutdown path on the first pass after disengage. DoReboot is cleared on manager start, so the request cannot loop. Dead-fan reboot is unchanged. The change is car-agnostic; the platform list is ZeroG's install gate. Tested on the Camry; Mach-E added on request and untested. With this installed, every ZeroG apply rebuilds the slot with Cython, about 15 to 20 minutes on a C3.",
   "experimental": false,
   "testedOn": ["7.1.5"],
   "issues": true,

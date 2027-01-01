@@ -14,6 +14,8 @@ or `gotens87` alone, which opens the same repo.
 | [Speedo Match](modules/speedo-match) | Match the comma speed readout to the Camry dash. |
 | [Full Launch](modules/full-launch) | Restore the 2.0 m/s2 launch accel limit on a radar-filter Camry. |
 
+Reboot After Drive is a system package, so every ZeroG apply while it is installed rebuilds the slot with Cython, about 15 to 20 minutes on a C3. Do it parked on power.
+
 Make your own: [HOWTO.md](HOWTO.md) and [instructions for your AI agent](ZEROG_AGENT.md).
 
 ## License
