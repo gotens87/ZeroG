@@ -6,8 +6,9 @@ from openpilot.starpilot.drive_state.owner import DriveStateOwner, Rejected
 from openpilot.starpilot.storage import starpilot_storage_root
 
 GEAR_BUS = 0
-GEAR_ADDR = 295  # 0x127 GEAR_PACKET / GEAR_PACKET_HYBRID, pt bus
-PARK = 0         # DBC GEAR "P" on TSS-P Camry Hybrid
+TOYOTA_GEAR_ADDR = 295  # 0x127 GEAR_PACKET / GEAR_PACKET_HYBRID, pt bus
+FORD_GEAR_ADDR = 90     # 0x5A Gear_Shift_by_Wire_FD1, CANFD pt bus
+PARK = 0                # P on both DBCs
 DWELL_S = 3.0
 VEGO_MAX = 0.5
 
@@ -134,10 +135,14 @@ def handle(event, data, context):
     _enabled = bool(data["enabled"])
   elif event == "can":
     for frame in data.get("frames") or ():
-      if frame.get("bus") == GEAR_BUS and frame.get("address") == GEAR_ADDR:
+      addr = frame.get("address")
+      if frame.get("bus") == GEAR_BUS and addr in (TOYOTA_GEAR_ADDR, FORD_GEAR_ADDR):
         raw = bytes.fromhex(str(frame.get("data") or "").replace(" ", ""))
-        if len(raw) >= 6:
+        if addr == TOYOTA_GEAR_ADDR and len(raw) >= 6:
           # GEAR 47|4@0+ Motorola: high nibble of byte 5.
           _gear = (raw[5] >> 4) & 0xF
+        elif addr == FORD_GEAR_ADDR and len(raw) >= 7:
+          # TrnRng_D_RqGsm 51|4@0+ Motorola: low nibble of byte 6.
+          _gear = raw[6] & 0xF
   _step(context)
   return _view(context)
