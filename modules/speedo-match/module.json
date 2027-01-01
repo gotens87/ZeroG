@@ -3,8 +3,8 @@
   "name": "Speedo Match",
   "version": "0.1.4",
   "author": "gotens87",
-  "description": "Match the comma displayed speed to your Toyota speedometer.",
-  "notes": "Toyota only: the hook lives in the Toyota car state. Stock openpilot sets vEgoCluster = vEgo * 1.015 for every Toyota, the fleet minimum, so many cars read under the dash. Default 1.04 fits the 2018 Camry; adjust the slider to match your dash. Other makes unchanged. Report your model and value or open an issue / ping trunkton on the StarPilot Discord.",
+  "description": "Match the comma displayed speed to the 2018 Camry dash. Other models unchanged until added.",
+  "notes": "Installs on any car but changes only TOYOTA_CAMRY. Stock openpilot sets vEgoCluster = vEgo * 1.015 for every Toyota, the fleet minimum, so the Camry reads under the dash. This hook sets 1.04 on TOYOTA_CAMRY only. Other models unchanged; if your model reads under the dash, open an issue or ping trunkton on the StarPilot Discord.",
   "experimental": false,
   "testedOn": ["7.1.5"],
   "issues": true,
@@ -16,16 +16,6 @@
       "type": "toggle",
       "label": "Match dash speed",
       "default": true
-    },
-    {
-      "id": "scale",
-      "type": "slider",
-      "label": "Speed scale (%)",
-      "description": "Stock is 101.5. 104 fits the 2018 Camry.",
-      "min": 95,
-      "max": 115,
-      "step": 1,
-      "default": 104
     }
   ],
   "hooks": {
